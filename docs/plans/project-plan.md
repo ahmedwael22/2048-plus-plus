@@ -1,6 +1,6 @@
 # Project plan
 
-A 2048 game where you can start in the middle of a game. You choose how far along the board is and how hard it is.
+2048++ is a 2048 game where you can start in the middle of a game. You choose how far along the board is and how hard it is.
 
 ## Milestone 1: Web game with mid-game starts
 

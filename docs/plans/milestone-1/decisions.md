@@ -51,6 +51,8 @@
 37. **Win and game over messages sit on a card,** so tiles never show through the text.
 38. **New game has no target choice (user).** It always aims for the default target. Filled boards keep the choice.
 39. **The win prompt shows once per target (user asked for 2048).** After that, games play straight on, and "Next challenge" sits below the board. Won targets are saved apart from the game, so starting over doesn't lose them. `core` still pauses at the target, and the client decides whether to ask.
+40. **Name (user):** 2048++. The default target stays 2048. Package names and saved data keys keep "2048", because players don't see them.
+41. **Publishing (user):** GitHub Pages from a public repo, on each push to `main`.
 
 ## Tasks
 

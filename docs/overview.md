@@ -1,6 +1,6 @@
 # Overview
 
-A 2048 web game where you can start in the middle of a game. It works on phones and offline.
+2048++ is a 2048 web game where you can start in the middle of a game. It works on phones and offline.
 
 ## How it fits together
 

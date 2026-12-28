@@ -1,4 +1,4 @@
-# 2048
+# 2048++
 
 A 2048 game where you can start in the middle of a game. You choose how far along the board is and how hard it is.
 
@@ -14,6 +14,10 @@ Needs Node 24 or later.
     npm run check
 
 This runs the type checks and the unit tests. To try the real app in Chrome, see `docs/runs/README.md`.
+
+## Publishing
+
+Every push to `main` runs the checks and publishes the game to GitHub Pages. If a check fails, the live game stays as it was. The steps are in `.github/workflows/publish.yml`.
 
 ## Folders
 

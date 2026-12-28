@@ -49,7 +49,7 @@ export function App() {
   return (
     <div className="app">
       <header>
-        <h1>2048</h1>
+        <h1>2048++</h1>
         <button className="quiet" onClick={toggleTheme}>
           {theme === "dark" ? "Light" : "Dark"}
         </button>
