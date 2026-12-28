@@ -51,3 +51,16 @@
        │      judge   greedy and stubborn change the value
        │      noise   randomness is added
        └── the highest value ───────────────────────────────────> direction
+
+## Task 5: Board generator and library
+
+    generate.ts ──> one job per target and progress ──> worker threads
+                                                            │
+                                                        fillSlot
+       recipeFor   opener, then usually a flawed finisher   │
+       makeBoard   play until the tile sum is reached       │  120 candidates
+       rate        quick look by three judges               │
+       spreadGroups   four groups at even steps of odds     │  40 boards
+       rate        full rating, then rank again             │
+                                                            v
+                                          packages/boards/data/library.json

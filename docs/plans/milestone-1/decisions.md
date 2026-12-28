@@ -33,6 +33,10 @@
 23. **No PWA plugin.** `vite-plugin-pwa` brings in packages with known security warnings. A small service worker of our own replaces it in task 7.
 24. **Judges:** `beginner`, `steady` and `expert`. From a new game they reach 2048 about 3%, 18% and 66% of the time. A judge that never wins would rate every board 0%, so even the weak one looks one move ahead.
 25. **Players use lookup tables for slides,** built with `core`'s own slide. Faster, and the rules still live in one place. It limits players to the 4x4 board.
+26. **Each board belongs to one target,** so its ratings don't repeat the target. The plan had a target per rating. Progress and difficulty depend on the target too, so sharing boards between targets gained nothing.
+27. **Difficulty groups are spaced by odds, not by rank.** By rank, the three easier levels came out nearly equal.
+28. **Library size:** 1080 boards: 3 targets, 9 progress steps, 4 levels, 10 boards each. It took 10 minutes to make and is about 40 KB when compressed.
+29. **Boards are ranked by the average of all three judges.** With one judge, most 4096 boards would tie at 0%.
 
 ## Tasks
 
@@ -40,7 +44,7 @@
 - [x] 2. Core rules
 - [x] 3. Classic game in the browser
 - [x] 4. Simulated players
-- [ ] 5. Board generator and library
+- [x] 5. Board generator and library
 - [ ] 6. Start screen and challenges
 - [ ] 7. Offline and final checks
 - [ ] 8. Retro

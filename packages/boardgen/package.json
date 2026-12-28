@@ -1,0 +1,15 @@
+{
+  "name": "@2048/boardgen",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "generate": "node src/generate.ts"
+  },
+  "dependencies": {
+    "@2048/boards": "*",
+    "@2048/core": "*",
+    "@2048/players": "*"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@2048/boards",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./library.json": "./data/library.json"
+  },
+  "scripts": { "typecheck": "tsc -p ." }
+}

@@ -19,3 +19,8 @@ What I (Claude) learned while building, for the retro and for later sessions.
 
 - Plans get their own commit, after the guidelines and skills and before any code.
 - After rewriting git history, compare the file trees and read each commit. One step failed silently in a script, and only the check showed it.
+
+## Boards
+
+- Look at a few real results before a long run. A 5 minute trial showed that three difficulty levels were nearly equal.
+- The slow part is the expert judge, not making the boards.
