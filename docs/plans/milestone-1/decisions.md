@@ -1,0 +1,37 @@
+# Milestone 1 decisions
+
+## Chosen by the user
+
+1. **Language:** TypeScript, with a client-agnostic core.
+2. **Clients:** web first, phones later.
+3. **Web framework:** React. Svelte was the other option. React keeps React Native possible.
+4. **Purpose:** quick sessions now. Practice and competing later.
+5. **Starting boards:** show estimated odds, instead of only offering boards that are often won.
+6. **Start screen:** progress slider, four difficulty levels, preview and reroll.
+7. **Target:** 2048 is only a default value. Other targets are supported.
+8. **After the target:** keep going on the same board, or take a next challenge.
+9. **Simulated players:** they have skill, randomness and flaws. Hidden for now, but easy to show later.
+10. **Scope:** web game, players and boards. No phone app yet.
+11. **Approval:** one approval of the full plan, then build to the end. This replaces "wait before each task" in `docs/process.md` for this milestone only.
+12. **Git:** commit after each task.
+13. **Look:** classic 2048 style, with a dark option.
+
+## Proposed, approved with the plan
+
+14. **Packages:** add each one when its task starts. All five exist by the end.
+15. **Difficulty is relative to progress.** Boards at the same progress and target are ranked by odds, then split into four levels. Fixed odds limits would leave some levels empty: early boards are rarely Dire. The real odds are always shown.
+16. **Targets offered:** 1024, 2048 and 4096. The code accepts any power of two, but odds exist only for rated targets.
+17. **Progress:** tile sum divided by the target, from 0% (a classic new game) to about 90%.
+18. **Next challenge:** a new board at the same progress, one level harder. At Dire, another Dire board.
+19. **Real runs:** done in a browser for UI tasks, since there is no network.
+
+## Tasks
+
+- [ ] 1. Setup
+- [ ] 2. Core rules
+- [ ] 3. Classic game in the browser
+- [ ] 4. Simulated players
+- [ ] 5. Board generator and library
+- [ ] 6. Start screen and challenges
+- [ ] 7. Offline and final checks
+- [ ] 8. Retro
