@@ -12,3 +12,10 @@ What I (Claude) learned while building, for the retro and for later sessions.
 ## Code
 
 - `Math.log2("2")` is 1, so a tile saved as text passed the first check. Test parsers with the wrong *type*, not only wrong values.
+- Measure simulated players before trusting them. My first judges never reached 1024, which would have made every rating 0%.
+- When a test on behaviour fails, check the behaviour first. The "judges in order of skill" test was right, and the beginner was too strong.
+
+## Working together
+
+- Plans get their own commit, after the guidelines and skills and before any code.
+- After rewriting git history, compare the file trees and read each commit. One step failed silently in a script, and only the check showed it.

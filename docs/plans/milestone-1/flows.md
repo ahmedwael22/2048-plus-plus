@@ -37,3 +37,17 @@
               CSS slides, pops, fades           (localStorage)
 
     page load: loadGame ──> parseGame ──> resume, or a new game if broken
+
+## Task 4: Simulated players
+
+    Player(spec, seed).choose(cells)
+       │
+       ├── act     autopilot may move without looking ──────────> direction
+       ├── see     tunnel vision may hide a column
+       ├── nerves  panic raises the randomness on a crowded board
+       │
+       ├── for each legal move:
+       │      look ahead ──> strategy.evaluate ──> value
+       │      judge   greedy and stubborn change the value
+       │      noise   randomness is added
+       └── the highest value ───────────────────────────────────> direction

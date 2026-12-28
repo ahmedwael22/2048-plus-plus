@@ -31,13 +31,15 @@
 21. **`targetReached` is its own status.** The game waits there until the player keeps going or leaves. A flag next to `status` would allow wrong combinations, such as "over and waiting".
 22. **Saved games are checked by `core`** (`parseGame`), because it owns the format. A broken save starts a new game.
 23. **No PWA plugin.** `vite-plugin-pwa` brings in packages with known security warnings. A small service worker of our own replaces it in task 7.
+24. **Judges:** `beginner`, `steady` and `expert`. From a new game they reach 2048 about 3%, 18% and 66% of the time. A judge that never wins would rate every board 0%, so even the weak one looks one move ahead.
+25. **Players use lookup tables for slides,** built with `core`'s own slide. Faster, and the rules still live in one place. It limits players to the 4x4 board.
 
 ## Tasks
 
 - [x] 1. Setup
 - [x] 2. Core rules
 - [x] 3. Classic game in the browser
-- [ ] 4. Simulated players
+- [x] 4. Simulated players
 - [ ] 5. Board generator and library
 - [ ] 6. Start screen and challenges
 - [ ] 7. Offline and final checks
