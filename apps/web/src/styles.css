@@ -8,7 +8,7 @@
   --panel: #eee4da;
   --button: #8f7a66;
   --button-text: #ffffff;
-  --veil: rgb(250 248 239 / 82%);
+  --veil: rgb(250 248 239 / 55%);
   --tile-2: #eee4da;
   --tile-4: #ede0c8;
   --tile-low-text: #655d54;
@@ -24,7 +24,7 @@
   --panel: #332e29;
   --button: #c9a77c;
   --button-text: #211d19;
-  --veil: rgb(31 28 25 / 82%);
+  --veil: rgb(31 28 25 / 55%);
   --tile-2: #7a6f63;
   --tile-4: #8d7a58;
   --tile-low-text: #ffffff;
@@ -117,7 +117,7 @@ h1 {
 
 .preview {
   width: min(62%, 260px);
-  margin: 0 auto 12px;
+  margin: 16px auto 0;
 }
 
 .choices {
@@ -261,21 +261,27 @@ h1 {
 .overlay {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 16px;
+  display: grid;
+  place-items: center;
   border-radius: 8px;
   background: var(--veil);
-  text-align: center;
   animation: fade-in 300ms 250ms backwards;
 }
 
-.overlay h2 {
-  margin: 0;
-  font-size: 36px;
+.card {
+  display: grid;
+  gap: 10px;
+  width: min(86%, 320px);
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--page);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 25%);
+  text-align: center;
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 30px;
 }
 
 /* Board */
@@ -284,6 +290,8 @@ h1 {
   --gap: 2.6cqw;
   --side: calc((100cqw - var(--gap) * (var(--size) + 1)) / var(--size));
   position: relative;
+  /* Keeps the z-index of merged tiles inside the board, below the overlay. */
+  isolation: isolate;
   aspect-ratio: 1;
   container-type: inline-size;
   border-radius: 8px;

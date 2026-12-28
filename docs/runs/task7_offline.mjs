@@ -15,8 +15,10 @@ try {
 
   await page.reload();
   await page.getByRole("button", { name: "Play", exact: true }).click();
-  await page.keyboard.press("ArrowLeft");
-  await page.keyboard.press("ArrowDown");
+  await page.locator(".play").waitFor();
+  // At least one of the four always moves something.
+  for (const key of ["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp"]) await page.keyboard.press(key);
+  await page.waitForTimeout(300);
   check((await savedGame(page)).moves > 0, "loads boards and plays offline");
   check(errors.length === 0, `no browser errors ${errors.join(" | ")}`);
 } finally {

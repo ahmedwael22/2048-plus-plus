@@ -67,10 +67,10 @@
 
 ## Task 6: Start screen and challenges
 
-    StartScreen: target, progress, board level
+    StartScreen: new game or filled board, target, progress, board level
          │ each change
          v
-    pickStart ──> library board, turned at random ──> preview and odds
+    pickStart ──> library board, turned at random ──> odds (preview on request)
          │ Play
          v
     PlayScreen

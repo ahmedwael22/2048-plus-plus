@@ -4,3 +4,4 @@ dist/
 *.log
 docs/runs/output/
 .claude/settings.local.json
+docs/feedback/screenshots/

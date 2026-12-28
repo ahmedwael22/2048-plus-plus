@@ -17,6 +17,13 @@ export const DEFAULT_CHALLENGE: Challenge = {
   difficulty: "livedIn",
 };
 
+/** What the "New game" choice in the menu starts. */
+export const NEW_GAME: Challenge = { ...DEFAULT_CHALLENGE, progress: CLASSIC };
+
+export function isNewGame({ target, progress }: Challenge): boolean {
+  return target === NEW_GAME.target && progress === NEW_GAME.progress;
+}
+
 export const DIFFICULTY_NAMES: Record<Difficulty, string> = {
   tidy: "Tidy",
   livedIn: "Lived-in",

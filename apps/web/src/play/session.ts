@@ -17,7 +17,7 @@ export type Session = SavedSession & { tileSet: TileSet };
 export type SessionAction =
   | { type: "start"; start: Start }
   | { type: "retry"; seed: number }
-  | { type: "move"; direction: Direction }
+  | { type: "move"; direction: Direction; pauseAtTarget: boolean }
   | { type: "keepGoing" };
 
 export function openSession(saved: SavedSession): Session {
@@ -39,7 +39,8 @@ export function updateSession(session: Session | null, action: SessionAction): S
     case "move": {
       const { state, events } = move(session.game, action.direction);
       if (events.length === 0) return session;
-      return { ...session, game: state, tileSet: applyEvents(session.tileSet, events) };
+      const game = action.pauseAtTarget ? state : keepGoing(state);
+      return { ...session, game, tileSet: applyEvents(session.tileSet, events) };
     }
     case "keepGoing":
       return { ...session, game: keepGoing(session.game) };

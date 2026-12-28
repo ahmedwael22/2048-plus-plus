@@ -3,7 +3,7 @@ import { check, openPhone, OUTPUT, savedGame, setGame, swipe, URL_BASE } from ".
 const { page, errors, close } = await openPhone();
 try {
   await page.goto(URL_BASE);
-  await page.getByRole("slider").fill("0");
+  await page.getByRole("radio", { name: "New game" }).check();
   await page.getByRole("button", { name: "Play", exact: true }).click();
   const start = await savedGame(page);
   const tiles = start.cells.filter((value) => value > 0);

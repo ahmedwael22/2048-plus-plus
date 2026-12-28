@@ -1,7 +1,7 @@
 import { DEFAULT_RULES, newGame } from "@2048/core";
 import { expect, it } from "vitest";
 import { DEFAULT_CHALLENGE } from "./challenge/challenge.ts";
-import { parseSession } from "./storage.ts";
+import { parseSession, parseWonTargets } from "./storage.ts";
 
 const game = newGame(DEFAULT_RULES, 2);
 
@@ -19,3 +19,9 @@ it.each([null, {}, { ...saved, version: 0 }, { ...saved, startCells: [1] }, { ..
     expect(parseSession(input)).toBeNull();
   },
 );
+
+it("reads won targets and drops anything else", () => {
+  expect(parseWonTargets([2048, 4096])).toEqual([2048, 4096]);
+  expect(parseWonTargets([2048, "1024", null, 1000])).toEqual([2048]);
+  expect(parseWonTargets("2048")).toEqual([]);
+});

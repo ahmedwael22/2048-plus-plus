@@ -43,6 +43,15 @@
 33. **After a classic game,** the next challenge is a Tidy board at 50%, since a classic game has no level to raise.
 34. **Offline updates wait** until all open tabs of the old version are closed. Switching at once could mix old and new files.
 
+
+## From playtesting
+
+35. **Menu (user):** first choose "New game" or "Filled board". A filled board still allows 0%.
+36. **Preview (user):** the board is hidden until the player asks for it. "Other board" sits with the preview, because it means little without seeing the board.
+37. **Win and game over messages sit on a card,** so tiles never show through the text.
+38. **New game has no target choice (user).** It always aims for the default target. Filled boards keep the choice.
+39. **The win prompt shows once per target (user asked for 2048).** After that, games play straight on, and "Next challenge" sits below the board. Won targets are saved apart from the game, so starting over doesn't lose them. `core` still pauses at the target, and the client decides whether to ask.
+
 ## Tasks
 
 - [x] 1. Setup

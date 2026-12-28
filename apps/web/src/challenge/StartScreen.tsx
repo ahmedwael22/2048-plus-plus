@@ -3,7 +3,15 @@ import { useState } from "react";
 import { Board, describeBoard } from "../play/Board.tsx";
 import { tilesFrom } from "../play/tiles.ts";
 import { newSeed } from "../seed.ts";
-import { CLASSIC, DIFFICULTY_NAMES, PROGRESS_CHOICES, type Challenge } from "./challenge.ts";
+import {
+  CLASSIC,
+  DEFAULT_CHALLENGE,
+  DIFFICULTY_NAMES,
+  isNewGame,
+  NEW_GAME,
+  PROGRESS_CHOICES,
+  type Challenge,
+} from "./challenge.ts";
 import { movesLeft, pickStart, type Start } from "./start.ts";
 
 type Props = {
@@ -20,67 +28,97 @@ const JUDGE_NAMES: Record<string, string> = {
   expert: "Strong",
 };
 
+type Mode = "new" | "filled";
+
+const MODES: Array<{ value: Mode; label: string }> = [
+  { value: "new", label: "New game" },
+  { value: "filled", label: "Filled board" },
+];
+
 export function StartScreen({ library, firstChallenge, onPlay, onResume }: Props) {
   const [start, setStart] = useState(() => pickStart(library, firstChallenge, newSeed(), null));
+  const [mode, setMode] = useState<Mode>(isNewGame(firstChallenge) ? "new" : "filled");
+  // Remembered while "New game" is chosen, so switching back keeps the choices.
+  const [filled, setFilled] = useState(isNewGame(firstChallenge) ? DEFAULT_CHALLENGE : firstChallenge);
+  const [previewing, setPreviewing] = useState(false);
   const { challenge, game } = start;
 
-  const show = (changes: Partial<Challenge>) => {
-    setStart(pickStart(library, { ...challenge, ...changes }, newSeed(), start.boardId));
+  const show = (next: Challenge) => {
+    setStart(pickStart(library, next, newSeed(), start.boardId));
+  };
+  const chooseMode = (next: Mode) => {
+    setMode(next);
+    show(next === "new" ? NEW_GAME : filled);
+  };
+  const changeFilled = (changes: Partial<Challenge>) => {
+    const next = { ...filled, ...changes };
+    setFilled(next);
+    show(next);
   };
 
   return (
     <main className="start">
-      <div className="preview">
-        <Board
-          size={game.rules.size}
-          tiles={tilesFrom(game.cells, 1).tiles.map((tile) => ({ ...tile, look: "still" }))}
-          label={describeBoard(game.cells, game.rules.size)}
-        />
-      </div>
-
-      <Choices
-        name="Target"
-        options={TARGETS.map((target) => ({ value: target, label: String(target) }))}
-        chosen={challenge.target}
-        onChoose={(target) => show({ target })}
-      />
-
-      <label className="progress">
-        <span className="row">
-          <span>How far along</span>
-          <strong>{challenge.progress === CLASSIC ? "New game" : `${challenge.progress}%`}</strong>
-        </span>
-        <input
-          type="range"
-          min={0}
-          max={PROGRESS_CHOICES.length - 1}
-          value={PROGRESS_CHOICES.indexOf(challenge.progress)}
-          aria-valuetext={challenge.progress === CLASSIC ? "New game" : `${challenge.progress}%`}
-          onChange={(event) => show({ progress: PROGRESS_CHOICES[Number(event.target.value)]! })}
-        />
-        <span className="note">About {movesLeft(game)} moves to go</span>
-      </label>
-
-      <Choices
-        name="Board"
-        options={DIFFICULTIES.map((difficulty) => ({ value: difficulty, label: DIFFICULTY_NAMES[difficulty] }))}
-        chosen={challenge.difficulty}
-        disabled={challenge.progress === CLASSIC}
-        onChoose={(difficulty) => show({ difficulty })}
-      />
+      <Choices name="Start with" options={MODES} chosen={mode} onChoose={chooseMode} />
+      {mode === "filled" && (
+        <>
+          <Choices
+            name="Target"
+            options={TARGETS.map((target) => ({ value: target, label: String(target) }))}
+            chosen={challenge.target}
+            onChoose={(target) => changeFilled({ target })}
+          />
+          <label className="progress">
+            <span className="row">
+              <span>How far along</span>
+              <strong>{challenge.progress}%</strong>
+            </span>
+            <input
+              type="range"
+              min={0}
+              max={PROGRESS_CHOICES.length - 1}
+              value={PROGRESS_CHOICES.indexOf(challenge.progress)}
+              aria-valuetext={`${challenge.progress}%`}
+              onChange={(event) => changeFilled({ progress: PROGRESS_CHOICES[Number(event.target.value)]! })}
+            />
+          </label>
+          <Choices
+            name="Board"
+            options={DIFFICULTIES.map((difficulty) => ({ value: difficulty, label: DIFFICULTY_NAMES[difficulty] }))}
+            chosen={challenge.difficulty}
+            disabled={challenge.progress === CLASSIC}
+            onChoose={(difficulty) => changeFilled({ difficulty })}
+          />
+        </>
+      )}
 
       <Odds target={challenge.target} ratings={start.ratings} />
+      <p className="note">About {movesLeft(game)} moves to go</p>
 
       <div className="actions">
-        <button className="quiet" onClick={() => show({})}>
-          Other board
-        </button>
+        {mode === "filled" && (
+          <button className="quiet" aria-expanded={previewing} onClick={() => setPreviewing(!previewing)}>
+            {previewing ? "Hide board" : "Preview board"}
+          </button>
+        )}
         <button onClick={() => onPlay(start)}>Play</button>
       </div>
       {onResume && (
         <button className="quiet wide" onClick={onResume}>
           Back to my game
         </button>
+      )}
+
+      {mode === "filled" && previewing && (
+        <div className="preview">
+          <Board
+            size={game.rules.size}
+            tiles={tilesFrom(game.cells, 1).tiles.map((tile) => ({ ...tile, look: "still" }))}
+            label={describeBoard(game.cells, game.rules.size)}
+          />
+          <button className="quiet wide" onClick={() => show(challenge)}>
+            Other board
+          </button>
+        </div>
       )}
     </main>
   );
