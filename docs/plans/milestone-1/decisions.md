@@ -29,12 +29,14 @@
 
 20. **npm workspaces, no build step for packages.** Node and Vite both read the TypeScript source. Building each package first would add a step with no gain yet.
 21. **`targetReached` is its own status.** The game waits there until the player keeps going or leaves. A flag next to `status` would allow wrong combinations, such as "over and waiting".
+22. **Saved games are checked by `core`** (`parseGame`), because it owns the format. A broken save starts a new game.
+23. **No PWA plugin.** `vite-plugin-pwa` brings in packages with known security warnings. A small service worker of our own replaces it in task 7.
 
 ## Tasks
 
 - [x] 1. Setup
 - [x] 2. Core rules
-- [ ] 3. Classic game in the browser
+- [x] 3. Classic game in the browser
 - [ ] 4. Simulated players
 - [ ] 5. Board generator and library
 - [ ] 6. Start screen and challenges

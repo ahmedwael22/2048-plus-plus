@@ -35,5 +35,5 @@ export function checkRules(rules: Rules): void {
 }
 
 export function isTileValue(value: number): boolean {
-  return value >= 2 && Number.isInteger(Math.log2(value));
+  return Number.isInteger(value) && value >= 2 && Number.isInteger(Math.log2(value));
 }

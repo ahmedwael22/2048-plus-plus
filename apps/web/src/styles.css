@@ -1,0 +1,232 @@
+:root {
+  color-scheme: light;
+  --page: #faf8ef;
+  --text: #655d54;
+  --muted: #776e65;
+  --board: #bbada0;
+  --cell: #cdc1b4;
+  --panel: #eee4da;
+  --button: #8f7a66;
+  --button-text: #ffffff;
+  --veil: rgb(250 248 239 / 82%);
+  --tile-2: #eee4da;
+  --tile-4: #ede0c8;
+  --tile-low-text: #655d54;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #1f1c19;
+  --text: #ece4d9;
+  --muted: #b3a899;
+  --board: #3b352f;
+  --cell: #4a433b;
+  --panel: #332e29;
+  --button: #c9a77c;
+  --button-text: #211d19;
+  --veil: rgb(31 28 25 / 82%);
+  --tile-2: #7a6f63;
+  --tile-4: #8d7a58;
+  --tile-low-text: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Clear Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--button);
+  color: var(--button-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.quiet {
+  background: var(--panel);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 3px solid #d9782f;
+  outline-offset: 2px;
+}
+
+.app {
+  width: min(100%, 500px, 72dvh);
+  min-width: min(100%, 300px);
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+/* Play */
+
+.scores {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.scores button {
+  margin-left: auto;
+}
+
+.score {
+  min-width: 76px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.score span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.score strong {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.board-area {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--veil);
+  text-align: center;
+  animation: fade-in 300ms 250ms backwards;
+}
+
+.overlay h2 {
+  margin: 0;
+  font-size: 36px;
+}
+
+/* Board */
+
+.board {
+  --gap: 2.6cqw;
+  --side: calc((100cqw - var(--gap) * (var(--size) + 1)) / var(--size));
+  position: relative;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  border-radius: 8px;
+  background: var(--board);
+}
+
+.cell,
+.tile {
+  position: absolute;
+  top: var(--gap);
+  left: var(--gap);
+  width: var(--side);
+  height: var(--side);
+  transform: translate(
+    calc(var(--column) * (var(--side) + var(--gap))),
+    calc(var(--row) * (var(--side) + var(--gap)))
+  );
+}
+
+.cell {
+  border-radius: 5px;
+  background: var(--cell);
+}
+
+.tile {
+  transition: transform 100ms ease-in-out;
+}
+
+.face {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  background: #3c3a32;
+  color: #ffffff;
+  font-size: calc(var(--side) * 1.12 / var(--digits));
+  font-weight: 700;
+}
+
+.tile.spawned .face {
+  animation: appear 160ms 90ms backwards;
+}
+
+.tile.merged {
+  z-index: 1;
+}
+
+.tile.merged .face {
+  animation: pop 160ms 90ms backwards;
+}
+
+.face[data-value="2"] { background: var(--tile-2); color: var(--tile-low-text); }
+.face[data-value="4"] { background: var(--tile-4); color: var(--tile-low-text); }
+.face[data-value="8"] { background: #d9782f; }
+.face[data-value="16"] { background: #d4622f; }
+.face[data-value="32"] { background: #cf4f38; }
+.face[data-value="64"] { background: #b93a22; }
+.face[data-value="128"] { background: #edcf72; color: #4a4038; }
+.face[data-value="256"] { background: #edcc61; color: #4a4038; }
+.face[data-value="512"] { background: #edc850; color: #4a4038; }
+.face[data-value="1024"] { background: #edc53f; color: #4a4038; }
+.face[data-value="2048"] { background: #edc22e; color: #4a4038; }
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

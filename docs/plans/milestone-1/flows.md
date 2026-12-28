@@ -21,3 +21,19 @@
               events: moved, merged, spawned, targetReached, gameOver
 
     keepGoing(state): targetReached ──> endless (or over, if stuck)
+
+## Task 3: Classic game in the browser
+
+    key or swipe ──> useMoveInput ──> dispatch({ type: "move", direction })
+                                            │
+                                            v
+                                updateSession (pure)
+                                   ├── core.move ──> new game + events
+                                   └── applyEvents ──> tiles with stable ids
+                                            │
+                        ┌───────────────────┴──────────┐
+                        v                              v
+                   Board draws                    saveGame
+              CSS slides, pops, fades           (localStorage)
+
+    page load: loadGame ──> parseGame ──> resume, or a new game if broken
