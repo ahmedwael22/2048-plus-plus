@@ -79,3 +79,10 @@
        ├── no moves left ──> Try this board again (new spawns)
        │                └──> New board ──> StartScreen
        └── every move ──> saveSession { challenge, boardId, startCells, game }
+
+## Task 7: Offline
+
+    build:       offlinePlugin ──> sw.js (version + list of built files)
+    first visit: register ──> install ──> all files cached
+    later:       request ──> cache ──> (only if missing) network
+    new build:   new cache, used after the old tabs close

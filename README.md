@@ -13,13 +13,16 @@ Needs Node 24 or later.
 
     npm run check
 
-This runs the type checks and the unit tests.
+This runs the type checks and the unit tests. To try the real app in Chrome, see `docs/runs/README.md`.
 
 ## Folders
 
 | Folder | Job |
 |---|---|
 | `packages/core` | Game rules, with no UI code |
+| `packages/players` | Simulated players |
+| `packages/boards` | The board library and its format |
+| `packages/boardgen` | Makes and rates the boards |
 | `apps/web` | The React app |
 
 Start with `docs/overview.md` for how it works, and `docs/plans/` for the plan.

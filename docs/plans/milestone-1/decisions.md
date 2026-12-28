@@ -41,6 +41,7 @@
 31. **Trying a board again uses new spawns,** so the shown odds still hold. Same spawns would let you memorise the answer. Exact replays stay possible, because the game state holds the seed.
 32. **Boards are turned or mirrored at random,** so each one gives 8 starts.
 33. **After a classic game,** the next challenge is a Tidy board at 50%, since a classic game has no level to raise.
+34. **Offline updates wait** until all open tabs of the old version are closed. Switching at once could mix old and new files.
 
 ## Tasks
 
@@ -50,5 +51,5 @@
 - [x] 4. Simulated players
 - [x] 5. Board generator and library
 - [x] 6. Start screen and challenges
-- [ ] 7. Offline and final checks
+- [x] 7. Offline and final checks
 - [ ] 8. Retro

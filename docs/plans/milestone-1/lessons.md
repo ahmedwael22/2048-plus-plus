@@ -24,3 +24,7 @@ What I (Claude) learned while building, for the retro and for later sessions.
 
 - Look at a few real results before a long run. A 5 minute trial showed that three difficulty levels were nearly equal.
 - The slow part is the expert judge, not making the boards.
+
+## Offline
+
+- Test offline by stopping the server. The service worker looked fine until then: `Vary: Origin` hid the cached scripts, and `ignoreVary` fixed it.
