@@ -83,16 +83,153 @@ h1 {
   line-height: 1.1;
 }
 
+.note {
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.actions button {
+  flex: 1;
+}
+
+.wide {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Start */
+
+.preview {
+  width: min(62%, 260px);
+  margin: 0 auto 12px;
+}
+
+.choices {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.choices:disabled {
+  opacity: 0.45;
+}
+
+.choices legend {
+  margin-bottom: 4px;
+  padding: 0;
+}
+
+.choices div {
+  display: flex;
+  gap: 6px;
+}
+
+.choices label {
+  position: relative;
+  flex: 1;
+}
+
+.choices input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choices span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 6px;
+  background: var(--panel);
+  font-weight: 700;
+}
+
+.choices input:checked + span {
+  background: var(--button);
+  color: var(--button-text);
+}
+
+.choices input:focus-visible + span {
+  outline: 3px solid #d9782f;
+  outline-offset: 2px;
+}
+
+.progress {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.progress .row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.progress input {
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  accent-color: var(--button);
+}
+
+.progress .note {
+  margin: 0;
+}
+
+.odds {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.odds p {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.odds dl {
+  display: flex;
+  margin: 0;
+}
+
+.odds dl div {
+  flex: 1;
+}
+
+.odds dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.odds dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
 /* Play */
 
 .scores {
   display: flex;
   gap: 8px;
-  margin-bottom: 16px;
-}
-
-.scores button {
-  margin-left: auto;
 }
 
 .score {

@@ -15,6 +15,7 @@
     "@vitejs/plugin-react": "^6.4.0"
   },
   "dependencies": {
+    "@2048/boards": "*",
     "@2048/core": "*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

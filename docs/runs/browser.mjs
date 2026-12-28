@@ -59,8 +59,23 @@ export async function swipe(page, dx, dy) {
   await client.detach();
 }
 
-export function savedGame(page) {
-  return page.evaluate(() => JSON.parse(localStorage.getItem("2048.save")).game);
+export function savedSession(page) {
+  return page.evaluate(() => JSON.parse(localStorage.getItem("2048.save")));
+}
+
+export async function savedGame(page) {
+  return (await savedSession(page)).game;
+}
+
+/** Changes the saved game and reloads, to jump to a moment that is hard to reach by playing. */
+export async function setGame(page, changes) {
+  await page.evaluate((changes) => {
+    const save = JSON.parse(localStorage.getItem("2048.save"));
+    Object.assign(save.game, changes);
+    localStorage.setItem("2048.save", JSON.stringify(save));
+  }, changes);
+  await page.reload();
+  await page.locator(".play").waitFor();
 }
 
 async function waitForServer(server) {

@@ -64,3 +64,18 @@
        rate        full rating, then rank again             │
                                                             v
                                           packages/boards/data/library.json
+
+## Task 6: Start screen and challenges
+
+    StartScreen: target, progress, board level
+         │ each change
+         v
+    pickStart ──> library board, turned at random ──> preview and odds
+         │ Play
+         v
+    PlayScreen
+       ├── target reached ──> Next challenge ──> nextChallenge ──> pickStart
+       │                └──> Keep going ──> endless
+       ├── no moves left ──> Try this board again (new spawns)
+       │                └──> New board ──> StartScreen
+       └── every move ──> saveSession { challenge, boardId, startCells, game }

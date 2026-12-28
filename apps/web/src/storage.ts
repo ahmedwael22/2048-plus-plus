@@ -1,17 +1,33 @@
-import { parseGame, type GameState } from "@2048/core";
+import { checkCells, parseGame } from "@2048/core";
+import { parseChallenge } from "./challenge/challenge.ts";
+import type { SavedSession } from "./play/session.ts";
 
 const SAVE_KEY = "2048.save";
 const SAVE_VERSION = 1;
 
-export function loadGame(): GameState | null {
-  const saved = read(SAVE_KEY);
-  if (typeof saved !== "object" || saved === null) return null;
-  const { version, game } = saved as Record<string, unknown>;
-  return version === SAVE_VERSION ? parseGame(game) : null;
+export function loadSession(): SavedSession | null {
+  return parseSession(read(SAVE_KEY));
 }
 
-export function saveGame(game: GameState): void {
-  write(SAVE_KEY, { version: SAVE_VERSION, game });
+export function saveSession({ challenge, boardId, startCells, game }: SavedSession): void {
+  write(SAVE_KEY, { version: SAVE_VERSION, challenge, boardId, startCells, game });
+}
+
+/** Returns null for anything that can't be trusted. */
+export function parseSession(input: unknown): SavedSession | null {
+  if (typeof input !== "object" || input === null) return null;
+  const saved = input as Record<string, unknown>;
+  const challenge = parseChallenge(saved.challenge);
+  const game = parseGame(saved.game);
+  if (saved.version !== SAVE_VERSION || !challenge || !game) return null;
+  if (!Array.isArray(saved.startCells)) return null;
+  try {
+    checkCells(saved.startCells, game.rules.size);
+  } catch {
+    return null;
+  }
+  const boardId = typeof saved.boardId === "string" ? saved.boardId : null;
+  return { challenge, boardId, startCells: saved.startCells, game };
 }
 
 export function read(key: string): unknown {

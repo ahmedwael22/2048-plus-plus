@@ -37,6 +37,10 @@
 27. **Difficulty groups are spaced by odds, not by rank.** By rank, the three easier levels came out nearly equal.
 28. **Library size:** 1080 boards: 3 targets, 9 progress steps, 4 levels, 10 boards each. It took 10 minutes to make and is about 40 KB when compressed.
 29. **Boards are ranked by the average of all three judges.** With one judge, most 4096 boards would tie at 0%.
+30. **Odds are shown for three players:** beginner, average and strong. One number would hide that some boards reward skill.
+31. **Trying a board again uses new spawns,** so the shown odds still hold. Same spawns would let you memorise the answer. Exact replays stay possible, because the game state holds the seed.
+32. **Boards are turned or mirrored at random,** so each one gives 8 starts.
+33. **After a classic game,** the next challenge is a Tidy board at 50%, since a classic game has no level to raise.
 
 ## Tasks
 
@@ -45,6 +49,6 @@
 - [x] 3. Classic game in the browser
 - [x] 4. Simulated players
 - [x] 5. Board generator and library
-- [ ] 6. Start screen and challenges
+- [x] 6. Start screen and challenges
 - [ ] 7. Offline and final checks
 - [ ] 8. Retro
