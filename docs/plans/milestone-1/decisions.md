@@ -25,10 +25,15 @@
 18. **Next challenge:** a new board at the same progress, one level harder. At Dire, another Dire board.
 19. **Real runs:** done in a browser for UI tasks, since there is no network.
 
+## Made while building
+
+20. **npm workspaces, no build step for packages.** Node and Vite both read the TypeScript source. Building each package first would add a step with no gain yet.
+21. **`targetReached` is its own status.** The game waits there until the player keeps going or leaves. A flag next to `status` would allow wrong combinations, such as "over and waiting".
+
 ## Tasks
 
-- [ ] 1. Setup
-- [ ] 2. Core rules
+- [x] 1. Setup
+- [x] 2. Core rules
 - [ ] 3. Classic game in the browser
 - [ ] 4. Simulated players
 - [ ] 5. Board generator and library
